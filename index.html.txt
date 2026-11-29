@@ -1,50 +1,294 @@
-<!DOCTYPE >
-<html>
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NEWZINME</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Henry Okiya Eyanyuma — Healthcare Assistant</title>
+<style>
+  :root{
+    --blue:#2563eb;
+    --blue-dark:#1d4ed8;
+    --blue-darker:#1e40af;
+    --blue-light:#dbeafe;
+    --blue-pale:#eff6ff;
+    --ink:#0f172a;
+    --gray:#64748b;
+    --white:#ffffff;
+    --radius:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;}
+
+  /* ===== NAVBAR ===== */
+  nav{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);box-shadow:0 2px 12px rgba(37,99,235,.08);z-index:100;}
+  .nav-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 24px;}
+  .logo{font-size:1.25rem;font-weight:800;color:var(--blue);display:flex;align-items:center;gap:8px;text-decoration:none;}
+  .logo .dot{width:34px;height:34px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.95rem;}
+  .nav-links{display:flex;gap:26px;list-style:none;}
+  .nav-links a{text-decoration:none;color:var(--ink);font-weight:600;font-size:.92rem;transition:color .2s;}
+  .nav-links a:hover{color:var(--blue);}
+  .nav-cta{background:var(--blue);color:#fff !important;padding:9px 20px;border-radius:999px;}
+  .nav-cta:hover{background:var(--blue-dark);}
+  @media(max-width:720px){.nav-links li:not(:last-child){display:none;}}
+
+  /* ===== HERO ===== */
+  header{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-darker) 100%);color:#fff;padding:80px 24px 100px;position:relative;overflow:hidden;}
+  header::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.07);top:-120px;right:-100px;}
+  .hero{max-width:1100px;margin:auto;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;position:relative;z-index:1;}
+  .badge-pill{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:6px 16px;border-radius:999px;font-size:.82rem;font-weight:600;letter-spacing:.4px;margin-bottom:18px;}
+  .hero h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.15;font-weight:800;margin-bottom:16px;}
+  .hero h1 span{color:#bfdbfe;}
+  .hero p.sub{font-size:1.05rem;opacity:.92;max-width:480px;margin-bottom:28px;}
+  .btn{display:inline-block;padding:13px 28px;border-radius:999px;font-weight:700;text-decoration:none;transition:.2s;}
+  .btn-white{background:#fff;color:var(--blue);}
+  .btn-white:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.2);}
+  .btn-outline{border:2px solid rgba(255,255,255,.7);color:#fff;margin-left:10px;}
+  .btn-outline:hover{background:rgba(255,255,255,.12);}
+  .hero-card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:var(--radius);padding:26px;backdrop-filter:blur(6px);}
+  .hero-card .avatar{width:76px;height:76px;border-radius:50%;background:#fff;color:var(--blue);font-size:1.8rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:14px;}
+  .hero-card h3{font-size:1.15rem;margin-bottom:4px;}
+  .hero-card p{font-size:.9rem;opacity:.9;}
+  .hero-card .meta{margin-top:14px;font-size:.85rem;border-top:1px solid rgba(255,255,255,.25);padding-top:12px;line-height:1.9;}
+  @media(max-width:860px){.hero{grid-template-columns:1fr;}.hero-card{max-width:420px;}}
+
+  /* ===== STATS ===== */
+  .stats{max-width:900px;margin:-55px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;position:relative;z-index:2;}
+  .stat{background:#fff;border-radius:var(--radius);box-shadow:0 12px 30px rgba(30,64,175,.12);text-align:center;padding:26px 18px;border-top:4px solid var(--blue);}
+  .stat b{font-size:2.1rem;color:var(--blue);display:block;}
+  .stat span{color:var(--gray);font-size:.88rem;font-weight:600;}
+  @media(max-width:640px){.stats{grid-template-columns:1fr;}}
+
+  /* ===== SECTIONS ===== */
+  section{max-width:1100px;margin:auto;padding:80px 24px;}
+  .sec-label{color:var(--blue);font-weight:700;letter-spacing:2px;font-size:.78rem;text-transform:uppercase;}
+  section h2{font-size:clamp(1.7rem,3.5vw,2.3rem);font-weight:800;margin:6px 0 14px;}
+  .sec-intro{color:var(--gray);max-width:620px;margin-bottom:40px;}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:start;}
+  .about-quote{background:var(--blue-pale);border-left:5px solid var(--blue);border-radius:12px;padding:22px 24px;font-style:italic;color:var(--blue-darker);margin-bottom:20px;}
+  .about-info{list-style:none;}
+  .about-info li{display:flex;justify-content:space-between;padding:12px 4px;border-bottom:1px solid #e2e8f0;font-size:.95rem;}
+  .about-info li b{color:var(--ink);}
+  .about-info li span{color:var(--gray);}
+  .goal-band{margin-top:34px;background:linear-gradient(135deg,var(--blue),var(--blue-darker));color:#fff;border-radius:var(--radius);padding:28px 30px;display:flex;gap:18px;align-items:center;}
+  .goal-band .icon{font-size:1.9rem;background:rgba(255,255,255,.18);border-radius:14px;width:58px;height:58px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .goal-band b{display:block;font-size:1.05rem;margin-bottom:4px;}
+  .goal-band p{font-size:.92rem;opacity:.92;}
+  @media(max-width:860px){.about-grid{grid-template-columns:1fr;}}
+
+  /* SERVICES / SKILLS */
+  .bg-tint{background:var(--blue-pale);max-width:none;}
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;max-width:1100px;margin:auto;}
+  .skill{background:#fff;border-radius:var(--radius);padding:26px;box-shadow:0 6px 18px rgba(30,64,175,.07);transition:.25s;border-bottom:4px solid transparent;}
+  .skill:hover{transform:translateY(-6px);border-bottom-color:var(--blue);box-shadow:0 14px 30px rgba(30,64,175,.14);}
+  .skill .ic{width:52px;height:52px;border-radius:14px;background:var(--blue-light);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:1.45rem;margin-bottom:16px;}
+  .skill h3{font-size:1.02rem;margin-bottom:8px;}
+  .skill p{color:var(--gray);font-size:.88rem;}
+
+  /* EDUCATION FEATURE CARD */
+  .edu-card{max-width:720px;margin:auto;background:#fff;border-radius:var(--radius);box-shadow:0 12px 30px rgba(30,64,175,.12);padding:34px;display:flex;gap:22px;align-items:flex-start;border-left:6px solid var(--blue);}
+  .edu-card .ic{width:60px;height:60px;border-radius:16px;background:var(--blue-light);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0;}
+  .edu-card .date{display:inline-block;background:var(--blue-light);color:var(--blue-darker);font-size:.75rem;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:8px;}
+  .edu-card h3{font-size:1.25rem;margin-bottom:2px;}
+  .edu-card .place{color:var(--blue);font-weight:600;font-size:.92rem;margin-bottom:10px;display:block;}
+  .edu-card p{color:var(--gray);font-size:.93rem;}
+  .edu-card .live{display:inline-flex;align-items:center;gap:6px;margin-left:10px;background:#dcfce7;color:#166534;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px;vertical-align:middle;}
+  .edu-card .live::before{content:"";width:7px;height:7px;border-radius:50%;background:#22c55e;animation:pulse 1.5s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+
+  /* EXPERIENCE CARDS */
+  .exp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;}
+  .exp{background:#fff;border-radius:var(--radius);padding:30px;box-shadow:0 8px 22px rgba(30,64,175,.09);position:relative;overflow:hidden;}
+  .exp::before{content:"";position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--blue),#60a5fa);}
+  .exp .when{color:var(--blue);font-weight:700;font-size:.82rem;letter-spacing:.5px;}
+  .exp h3{margin:6px 0 2px;font-size:1.15rem;}
+  .exp .where{color:var(--gray);font-size:.88rem;margin-bottom:14px;}
+  .exp ul{list-style:none;}
+  .exp li{padding-left:22px;position:relative;color:var(--gray);font-size:.92rem;margin-bottom:8px;}
+  .exp li::before{content:"✔";position:absolute;left:0;color:var(--blue);font-size:.8rem;}
+
+  /* CONTACT */
+  .contact-wrap{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-darker) 100%);border-radius:24px;color:#fff;padding:56px 40px;text-align:center;max-width:1000px;margin:auto;}
+  .contact-wrap h2{color:#fff;}
+  .contact-wrap p{opacity:.92;max-width:520px;margin:0 auto 30px;}
+  .contact-cards{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;}
+  .ccard{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:18px 26px;text-decoration:none;color:#fff;transition:.2s;min-width:220px;}
+  .ccard:hover{background:rgba(255,255,255,.22);transform:translateY(-3px);}
+  .ccard .c-ic{font-size:1.4rem;margin-bottom:6px;}
+  .ccard b{display:block;font-size:.95rem;}
+  .ccard span{font-size:.82rem;opacity:.85;}
+
+  /* FOOTER */
+  footer{background:var(--ink);color:#94a3b8;text-align:center;padding:30px 24px;font-size:.85rem;}
+  footer b{color:#fff;}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.in{opacity:1;transform:none;}
+</style>
 </head>
 <body>
-    <P>Welcome to NEWZINME!</P>
 
-<!-- Code injected by live-server -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#top"><span class="dot">H</span> Henry Okiya</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact" class="nav-cta">Contact Me</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="hero">
+    <div>
+      <span class="badge-pill">🩺 HEALTHCARE ASSISTANT</span>
+      <h1>Caring for Others<br>Is My <span>Calling</span></h1>
+      <p class="sub">I'm Henry Okiya Eyanyuma — a motivated, compassionate Healthcare Assistant in Langata, Nairobi, Kenya, trained in person-centred patient care with the long-term goal of specializing in operating theatre work.</p>
+      <a class="btn btn-white" href="#contact">Get In Touch</a>
+      <a class="btn btn-outline" href="#experience">My Experience</a>
+    </div>
+    <div class="hero-card">
+      <div class="avatar">HE</div>
+      <h3>Henry Okiya Eyanyuma</h3>
+      <p>Healthcare Assistant · Nairobi</p>
+      <div class="meta">
+        📍 Langata, Nairobi, Kenya<br>
+        📞 +254 798 933 117<br>
+        ✉️ henryokiya115@gmail.com<br>
+        🗣️ English &amp; Kiswahili
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="stats reveal">
+  <div class="stat"><b>2+</b><span>Years Work Experience</span></div>
+  <div class="stat"><b>2</b><span>Languages Spoken</span></div>
+  <div class="stat"><b>100%</b><span>Commitment to Person-Centred Care</span></div>
+</div>
+
+<section id="about">
+  <span class="sec-label">About Me</span>
+  <h2>A Path That Began at Home</h2>
+  <div class="about-grid">
+    <div>
+      <div class="about-quote">"Being present for someone at their most vulnerable moment — and giving them peace — showed me that caring for others is my calling."</div>
+      <p style="color:var(--gray)">My journey into healthcare started while caring for a sick relative. Despite financial challenges, I kept moving forward through hard work and determination, and I have trained to become a skilled healthcare assistant. People describe me as active, a good listener, patient, and respectful — with strengths in time management, attention to detail, and person-centred care.</p>
+    </div>
+    <ul class="about-info">
+      <li><b>Full Name</b><span>Henry Okiya Eyanyuma</span></li>
+      <li><b>Age</b><span>23 years</span></li>
+      <li><b>Nationality</b><span>Kenyan</span></li>
+      <li><b>Role</b><span>Healthcare Assistant</span></li>
+      <li><b>Languages</b><span>English, Kiswahili</span></li>
+      <li><b>Interests</b><span>Fitness &amp; street cycling</span></li>
+    </ul>
+  </div>
+  <div class="goal-band reveal">
+    <div class="icon">🎯</div>
+    <div>
+      <b>Career Goal</b>
+      <p>Gaining experience across hospitals, elderly care, and community care — and eventually specializing in <strong>operating theatre work</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="bg-tint">
+  <div style="max-width:1100px;margin:auto;padding:70px 0;">
+    <span class="sec-label">What I Offer</span>
+    <h2>My Key Skills</h2>
+    <p class="sec-intro">A foundation built through hands-on care, customer service, and rigorous training.</p>
+    <div class="skills-grid">
+      <div class="skill reveal"><div class="ic">👂</div><h3>Patient Listening &amp; Communication</h3><p>Clear, warm communication with patients, families, and care teams.</p></div>
+      <div class="skill reveal"><div class="ic">💜</div><h3>Patience &amp; Empathy</h3><p>Compassionate support for patients at their most vulnerable moments.</p></div>
+      <div class="skill reveal"><div class="ic">🧼</div><h3>Hygiene &amp; Cleanliness Standards</h3><p>High personal and environmental hygiene standards from housekeeping experience.</p></div>
+      <div class="skill reveal"><div class="ic">⏱️</div><h3>Time Management &amp; Reliability</h3><p>Disciplined, dependable, and consistent in every shift and task.</p></div>
+      <div class="skill reveal"><div class="ic">💪</div><h3>Physical Fitness &amp; Stamina</h3><p>Fit and energetic — ready for the physical demands of care work.</p></div>
+      <div class="skill reveal"><div class="ic">🤝</div><h3>Person-Centred Attitude</h3><p>Respectful care that puts the patient's dignity and needs first.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <span class="sec-label">My Journey</span>
+  <h2>Education &amp; Training</h2>
+  <p class="sec-intro">Trained to become a skilled, compassionate healthcare professional.</p>
+  <div class="edu-card reveal">
+    <div class="ic">🎓</div>
+    <div>
+      <span class="date">May 2026 – Present <span class="live">COMPLETED · IN TRAINING</span></span>
+      <h3>Healthcare Assistant Course</h3>
+      <span class="place">Professional Healthcare Training · Nairobi</span>
+      <p>Trained in patient care, hygiene, safety, and supporting patients at their most vulnerable moments.</p>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="bg-tint">
+  <div style="max-width:1100px;margin:auto;padding:70px 0;">
+    <span class="sec-label">Work History</span>
+    <h2>Experience That Transfers to Care</h2>
+    <p class="sec-intro">Real-world roles that built the discipline, hygiene standards, and people skills healthcare demands.</p>
+    <div class="exp-grid">
+      <div class="exp reveal">
+        <span class="when">2 YEARS</span>
+        <h3>Housekeeping Attendant</h3>
+        <span class="where">Nairobi</span>
+        <ul>
+          <li>Maintained high standards of cleanliness and hygiene — skills directly transferable to healthcare environments</li>
+          <li>Built discipline, reliability, and attention to detail</li>
+        </ul>
+      </div>
+      <div class="exp reveal">
+        <span class="when">7 MONTHS</span>
+        <h3>Art Centre Staff</h3>
+        <span class="where">Kuona Art Centre, Westlands, Nairobi</span>
+        <ul>
+          <li>Supported daily operations at a busy art centre</li>
+          <li>Developed communication and teamwork skills working with artists and visitors</li>
+        </ul>
+      </div>
+      <div class="exp reveal">
+        <span class="when">HANDS-ON</span>
+        <h3>Home Caregiver</h3>
+        <span class="where">Family Care Experience</span>
+        <ul>
+          <li>Provided personal, dedicated care for a sick relative</li>
+          <li>Learned first-hand what compassionate, person-centred care truly means</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-wrap reveal">
+    <span class="sec-label" style="color:#bfdbfe;">Get In Touch</span>
+    <h2>Let's Talk About Care</h2>
+    <p>Available for healthcare assistant opportunities, placements, and roles where compassion meets professionalism.</p>
+    <div class="contact-cards">
+      <a class="ccard" href="tel:+254798933117"><div class="c-ic">📞</div><b>Phone</b><span>+254 798 933 117</span></a>
+      <a class="ccard" href="mailto:henryokiya115@gmail.com"><div class="c-ic">✉️</div><b>Email</b><span>henryokiya115@gmail.com</span></a>
+      <div class="ccard"><div class="c-ic">📍</div><b>Location</b><span>Langata, Nairobi, Kenya</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <b>Henry Okiya Eyanyuma</b> · Healthcare Assistant<br>
+  © 2026 · Designed with care 💙
+</footer>
+
 <script>
-	// <![CDATA[  <-- For SVG support
-	if ('WebSocket' in window) {
-		(function () {
-			function refreshCSS() {
-				var sheets = [].slice.call(document.getElementsByTagName("link"));
-				var head = document.getElementsByTagName("head")[0];
-				for (var i = 0; i < sheets.length; ++i) {
-					var elem = sheets[i];
-					var parent = elem.parentElement || head;
-					parent.removeChild(elem);
-					var rel = elem.rel;
-					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
-						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
-						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
-					}
-					parent.appendChild(elem);
-				}
-			}
-			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
-			var address = protocol + window.location.host + window.location.pathname + '/ws';
-			var socket = new WebSocket(address);
-			socket.onmessage = function (msg) {
-				if (msg.data == 'reload') window.location.reload();
-				else if (msg.data == 'refreshcss') refreshCSS();
-			};
-			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
-				console.log('Live reload enabled.');
-				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
-			}
-		})();
-	}
-	else {
-		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
-	}
-	// ]]>
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 </script>
+
 </body>
 </html>
